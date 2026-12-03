@@ -2,6 +2,7 @@ const express = require("express")
 const cors = require("cors")
 const dotenv = require("dotenv")
 const connectDatabase = require("./src/config/database")
+const { startEndOfDayJob } = require("./src/jobs/endOfDayJob")
 const authRoutes = require("./src/routes/authRoutes")
 const userRoutes = require("./src/routes/userRoutes")
 const counterRoutes = require("./src/routes/counterRoutes")
@@ -29,6 +30,7 @@ app.use("/reports", reportRoutes)
 const PORT = process.env.PORT || 3000
 
 connectDatabase()
+startEndOfDayJob()
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`)
