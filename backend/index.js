@@ -6,6 +6,7 @@ const authRoutes = require("./src/routes/authRoutes")
 const userRoutes = require("./src/routes/userRoutes")
 const counterRoutes = require("./src/routes/counterRoutes")
 const ticketRoutes = require("./src/routes/ticketRoutes")
+const panelRoutes = require("./src/routes/panelRoutes")
 
 dotenv.config()
 
@@ -21,6 +22,7 @@ app.use("/auth", authRoutes)
 app.use("/users", userRoutes)
 app.use("/counters", counterRoutes)
 app.use("/tickets", ticketRoutes)
+app.use("/panel", panelRoutes)
 
 const PORT = process.env.PORT || 3000
 
