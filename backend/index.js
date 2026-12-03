@@ -3,6 +3,8 @@ const cors = require("cors")
 const dotenv = require("dotenv")
 const connectDatabase = require("./src/config/database")
 const authRoutes = require("./src/routes/authRoutes")
+const userRoutes = require("./src/routes/userRoutes")
+const counterRoutes = require("./src/routes/counterRoutes")
 
 dotenv.config()
 
@@ -15,6 +17,8 @@ app.get("/", (req, res) => {
 })
 
 app.use("/auth", authRoutes)
+app.use("/users", userRoutes)
+app.use("/counters", counterRoutes)
 
 const PORT = process.env.PORT || 3000
 
