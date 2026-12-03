@@ -25,6 +25,24 @@ function getDateKey(date = new Date()) {
     return `${yy}${mm}${dd}`
 }
 
+async function findOwnedTicket(id, user) {
+    if (!validator.isMongoId(id)) {
+        return { errorStatus: 400, errorMessage: "ID da senha inválido" }
+    }
+
+    const ticket = await Ticket.findById(id)
+    if (!ticket) {
+        return { errorStatus: 404, errorMessage: "Senha não encontrada" }
+    }
+
+    const isOwner = ticket.attendantId && ticket.attendantId.toString() === user.id
+    if (!isOwner && user.role !== "GESTOR") {
+        return { errorStatus: 403, errorMessage: "Esta senha pertence a outro atendente" }
+    }
+
+    return { ticket }
+}
+
 // Emissão anônima de senha pelo Totem (Agente Cliente)
 router.post("/", businessHours, async (req, res) => {
     try {
@@ -168,6 +186,111 @@ router.post("/call-next", authMiddleware, businessHours, async (req, res) => {
             ticket: result,
             counterNumber: counter.number
         })
+    } catch (error) {
+        return res.status(500).json({ error: "Erro no servidor" })
+    }
+})
+
+// Chamar novamente (2ª chamada — "Última chamada")
+router.post("/:id/recall", authMiddleware, async (req, res) => {
+    try {
+        const { ticket, errorStatus, errorMessage } = await findOwnedTicket(req.params.id, req.user)
+        if (errorStatus) {
+            return res.status(errorStatus).json({ error: errorMessage })
+        }
+
+        if (ticket.status !== "CHAMADA") {
+            return res.status(409).json({ error: "Só é possível chamar novamente uma senha no estado CHAMADA" })
+        }
+
+        const now = new Date()
+        ticket.status = "CHAMADA_NOVAMENTE"
+        ticket.callCount = 2
+        ticket.isLastCall = true
+        ticket.secondCalledAt = now
+        ticket.lastCalledAt = now
+        ticket.statusHistory.push({ status: "CHAMADA_NOVAMENTE", at: now })
+
+        await ticket.save()
+        return res.status(200).json({ ticket })
+    } catch (error) {
+        return res.status(500).json({ error: "Erro no servidor" })
+    }
+})
+
+// Iniciar atendimento no guichê
+router.post("/:id/start", authMiddleware, async (req, res) => {
+    try {
+        const { ticket, errorStatus, errorMessage } = await findOwnedTicket(req.params.id, req.user)
+        if (errorStatus) {
+            return res.status(errorStatus).json({ error: errorMessage })
+        }
+
+        if (!["CHAMADA", "CHAMADA_NOVAMENTE"].includes(ticket.status)) {
+            return res.status(409).json({ error: "A senha precisa estar em CHAMADA ou CHAMADA_NOVAMENTE para iniciar" })
+        }
+
+        const now = new Date()
+        ticket.status = "EM_ATENDIMENTO"
+        ticket.isLastCall = false
+        ticket.serviceStartedAt = now
+        ticket.statusHistory.push({ status: "EM_ATENDIMENTO", at: now })
+
+        await ticket.save()
+        return res.status(200).json({ ticket })
+    } catch (error) {
+        return res.status(500).json({ error: "Erro no servidor" })
+    }
+})
+
+// Finalizar atendimento
+router.post("/:id/finish", authMiddleware, async (req, res) => {
+    try {
+        const { ticket, errorStatus, errorMessage } = await findOwnedTicket(req.params.id, req.user)
+        if (errorStatus) {
+            return res.status(errorStatus).json({ error: errorMessage })
+        }
+
+        if (ticket.status !== "EM_ATENDIMENTO") {
+            return res.status(409).json({ error: "A senha precisa estar EM_ATENDIMENTO para ser finalizada" })
+        }
+
+        const now = new Date()
+        const durationSeconds = ticket.serviceStartedAt
+            ? Math.max(0, Math.round((now - ticket.serviceStartedAt) / 1000))
+            : 0
+
+        ticket.status = "ATENDIDA"
+        ticket.serviceFinishedAt = now
+        ticket.serviceDurationSeconds = durationSeconds
+        ticket.statusHistory.push({ status: "ATENDIDA", at: now })
+
+        await ticket.save()
+        return res.status(200).json({ ticket })
+    } catch (error) {
+        return res.status(500).json({ error: "Erro no servidor" })
+    }
+})
+
+// Marcar como não compareceu (após 2 chamadas)
+router.post("/:id/no-show", authMiddleware, async (req, res) => {
+    try {
+        const { ticket, errorStatus, errorMessage } = await findOwnedTicket(req.params.id, req.user)
+        if (errorStatus) {
+            return res.status(errorStatus).json({ error: errorMessage })
+        }
+
+        if (ticket.status !== "CHAMADA_NOVAMENTE" || ticket.callCount < 2) {
+            return res.status(409).json({ error: "A senha só pode ser marcada como não compareceu após 2 chamadas" })
+        }
+
+        const now = new Date()
+        ticket.status = "NAO_COMPARECEU"
+        ticket.isLastCall = false
+        ticket.statusHistory.push({ status: "NAO_COMPARECEU", at: now })
+
+        await ticket.save()
+        return res.status(200).json({ ticket })
     } catch (error) {
         return res.status(500).json({ error: "Erro no servidor" })
     }
