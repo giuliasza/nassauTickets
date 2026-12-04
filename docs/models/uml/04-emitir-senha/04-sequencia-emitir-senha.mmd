@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor C as Cliente
+    participant T as Totem (React)
+    participant API as Backend (Express)
+    participant DB as MySQL
+
+    C->>T: Escolhe o tipo de senha (SP, SG ou SE)
+    T->>API: Solicitar emissão (tipo)
+    alt Fora do expediente (antes das 7h ou após as 17h)
+        API-->>T: Atendimento encerrado
+        T-->>C: Exibe o horário de funcionamento
+    else Expediente aberto
+        API->>DB: Iniciar transação
+        API->>DB: Gerar próximo número da sequência do tipo (atômico)
+        API->>DB: Gravar senha YYMMDD-PPSQ (EMITIDA, depois AGUARDANDO)
+        DB-->>API: Confirmar transação
+        API-->>T: Senha emitida
+        T-->>C: Exibe a senha
+    end
+    opt Falha no backend ou no banco
+        API-->>T: Erro (operação desfeita)
+        T-->>C: Sistema indisponível, procure a recepção
+    end

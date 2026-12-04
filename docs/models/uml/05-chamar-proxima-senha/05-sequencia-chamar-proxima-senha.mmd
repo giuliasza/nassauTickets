@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor A as Atendente
+    participant TA as Terminal (React)
+    participant API as Backend (Express)
+    participant DB as MySQL
+    participant P as Painel (React)
+
+    A->>TA: Chamar próxima
+    TA->>API: Solicitar próxima senha (atendente, guichê)
+    API->>DB: Iniciar transação
+    API->>DB: Bloquear controle do ciclo e ler última senha chamada
+    Note over API,DB: Chamadas simultâneas esperam o bloqueio e recebem senhas diferentes
+    API->>DB: Selecionar a senha pelo ciclo (RN03 e RN04)
+    alt Há senha aguardando
+        API->>DB: Atribuir ao guichê, estado CHAMADA, 1ª chamada
+        API->>DB: Registrar auditoria
+        DB-->>API: Confirmar transação
+        API-->>TA: Senha chamada
+        TA-->>A: Exibe a senha chamada
+        P->>API: Atualização automática das 5 últimas chamadas
+        API-->>P: Lista de senhas e guichês
+        P-->>P: Exibe a lista e emite áudio
+    else Nenhuma senha aguardando
+        API->>DB: Encerrar transação sem alterações
+        API-->>TA: Sem senhas aguardando
+    end
+    opt Falha ao gravar
+        DB-->>API: Erro (transação desfeita)
+        API-->>TA: Erro, senha continua aguardando
+    end
