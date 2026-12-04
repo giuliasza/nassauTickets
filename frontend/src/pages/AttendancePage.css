@@ -1,0 +1,250 @@
+/* ===== Seleção de guichê ===== */
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.counter-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.counter-option:hover {
+  border-color: var(--deep-teal);
+  transform: translateY(-2px);
+}
+
+.counter-option small {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.counter-option strong {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--deep-teal-dark);
+}
+
+/* ===== Terminal do guichê ===== */
+.attendance-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.attendance-counter {
+  margin: 0;
+  font-size: 2.25rem;
+  text-transform: uppercase;
+  color: var(--deep-teal-dark);
+}
+
+.attendance-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.attendance-current {
+  padding: 2rem;
+}
+
+.attendance-ticket-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.attendance-code {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.attendance-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.attendance-actions .btn {
+  flex: 1;
+  min-width: 180px;
+  min-height: 3.25rem;
+  font-size: 1.05rem;
+}
+
+.attendance-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.attendance-call-btn {
+  min-width: 280px;
+  min-height: 4rem;
+  font-size: 1.25rem;
+}
+
+/* Linha do tempo de estados */
+.status-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.status-step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-step-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.status-step-done {
+  color: var(--online-text);
+  border-color: #86efac;
+  background: var(--online-soft);
+}
+
+.status-step-done .status-step-dot {
+  background: var(--status-online);
+}
+
+.status-step-current {
+  color: #fff;
+  border-color: var(--deep-teal-dark);
+  background: var(--deep-teal-dark);
+}
+
+.status-step-current .status-step-dot {
+  background: #fff;
+}
+
+.status-step-skipped {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* Cronômetro x meta */
+.service-timer {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.service-timer-values {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.service-timer-values strong {
+  font-size: 1.75rem;
+  color: var(--text);
+}
+
+.service-timer-bar {
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.service-timer-bar span {
+  display: block;
+  height: 100%;
+  background: var(--deep-teal);
+  transition: width 1s linear;
+}
+
+.service-timer-over .service-timer-bar span {
+  background: var(--warm-amber);
+}
+
+.service-timer-over small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--amber-text);
+  font-weight: 600;
+}
+
+/* Histórico da sessão */
+.attendance-history ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attendance-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.attendance-history li:last-child {
+  border-bottom: none;
+}
+
+.history-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.history-status-ATENDIDA {
+  color: var(--online-text);
+}
+
+.history-status-NAO_COMPARECEU {
+  color: var(--error-red);
+}
+
+@media (max-width: 900px) {
+  .attendance-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,248 @@
+/* ===== Totem de autoatendimento (modo claro) ===== */
+.totem {
+  min-height: 100vh;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.totem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.totem-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.totem-clock {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.totem-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.totem-main h1 {
+  font-size: 2.25rem;
+}
+
+.totem-main > .muted {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.totem-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Cartão tátil de opção */
+.ticket-option {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 7rem;
+  padding: 1.5rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.ticket-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.ticket-option:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.ticket-option:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ticket-option-code {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.ticket-option-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ticket-option-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.ticket-option-desc {
+  color: var(--muted);
+}
+
+.ticket-option-arrow {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ticket-option-SP {
+  border-color: var(--warm-amber);
+}
+
+.ticket-option-SP .ticket-option-code {
+  background: var(--warm-amber);
+  color: var(--dark-slate);
+}
+
+.ticket-option-SP .ticket-option-arrow {
+  color: var(--amber-text);
+}
+
+.ticket-option-SE {
+  border-color: var(--deep-teal);
+}
+
+.ticket-option-SE .ticket-option-code {
+  background: var(--deep-teal-dark);
+  color: #fff;
+}
+
+.ticket-option-SE .ticket-option-arrow {
+  color: var(--deep-teal-dark);
+}
+
+.ticket-option-SG {
+  border-color: var(--dark-slate);
+}
+
+.ticket-option-SG .ticket-option-code {
+  background: var(--dark-slate);
+  color: #fff;
+}
+
+/* Destaque da senha recém-emitida */
+.totem-issued {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--online-soft);
+  border: 2px solid var(--status-online);
+  color: var(--online-text);
+  font-weight: 600;
+  animation: totem-pop 0.25s ease-out;
+}
+
+.totem-issued strong {
+  font-size: 2.5rem;
+  color: var(--dark-slate);
+}
+
+@keyframes totem-pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* Rodapé escuro com a última senha */
+.totem-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--dark-slate);
+  color: #fff;
+}
+
+.totem-footer-icon {
+  font-size: 1.5rem;
+}
+
+.totem-footer-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.totem-footer-text small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.totem-footer-code {
+  font-size: 2rem;
+  color: var(--bright-teal);
+}
+
+@media (max-width: 600px) {
+  .totem {
+    padding: 1rem;
+  }
+
+  .totem-main h1 {
+    font-size: 1.6rem;
+  }
+
+  .ticket-option {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .ticket-option-code {
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 1.25rem;
+  }
+
+  .ticket-option-title {
+    font-size: 1.15rem;
+  }
+
+  .totem-footer-code {
+    font-size: 1.35rem;
+  }
+}
