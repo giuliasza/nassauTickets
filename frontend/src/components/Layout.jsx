@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { ROLES } from '../context/authContext'
 import { useAuth } from '../hooks/useAuth'
 import Brand from './Brand'
 
@@ -14,13 +15,14 @@ function Layout() {
           <NavLink to="/totem">Totem</NavLink>
           <NavLink to="/painel">Painel</NavLink>
           {user && <NavLink to="/atendimento">Atendimento</NavLink>}
+          {user?.role === ROLES.GESTOR && <NavLink to="/gestor">Gestão</NavLink>}
         </nav>
         <div className="topbar-user">
           {user ? (
             <>
               <span className="topbar-user-info">
                 <strong>{user.name}</strong>
-                <small>{user.role === 'GESTOR' ? 'Gestor' : 'Atendente'}</small>
+                <small>{user.role === ROLES.GESTOR ? 'Gestor' : 'Atendente'}</small>
               </span>
               <button type="button" className="btn btn-secondary" onClick={logout}>
                 Sair

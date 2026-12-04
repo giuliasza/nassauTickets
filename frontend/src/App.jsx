@@ -1,13 +1,17 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import ManagerLayout from './components/ManagerLayout'
 import ProtectedRoute from './components/ProtectedRoute'
+import { ROLES } from './context/authContext'
 import AuthProvider from './context/AuthProvider'
 import AttendancePage from './pages/AttendancePage'
+import CountersPage from './pages/CountersPage'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PanelPage from './pages/PanelPage'
 import TotemPage from './pages/TotemPage'
+import UsersPage from './pages/UsersPage'
 
 function App() {
   return (
@@ -30,6 +34,18 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/gestor"
+              element={
+                <ProtectedRoute roles={[ROLES.GESTOR]}>
+                  <ManagerLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Navigate to="usuarios" replace />} />
+              <Route path="usuarios" element={<UsersPage />} />
+              <Route path="guiches" element={<CountersPage />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

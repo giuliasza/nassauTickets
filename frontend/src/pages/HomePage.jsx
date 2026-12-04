@@ -16,6 +16,11 @@ const MODULES = [
     title: 'Atendimento',
     text: 'Área do atendente no guichê. Requer login.',
   },
+  {
+    to: '/gestor',
+    title: 'Gestão',
+    text: 'Cadastro de usuários e guichês. Exclusivo do gestor.',
+  },
 ]
 
 function HomePage() {
