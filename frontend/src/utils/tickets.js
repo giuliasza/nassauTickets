@@ -21,6 +21,9 @@ export const TICKET_TYPES = {
   },
 }
 
+// Meta de tempo médio de atendimento por tipo (minutos)
+export const SERVICE_TARGET_MINUTES = { SP: 15, SE: 2, SG: 5 }
+
 export const TICKET_STATUS = {
   EMITIDA: 'Emitida',
   AGUARDANDO: 'Aguardando',
@@ -65,4 +68,11 @@ export function formatTime(value) {
     minute: '2-digit',
     second: '2-digit',
   })
+}
+
+// 125 -> "02:05"
+export function formatDuration(totalSeconds) {
+  const seconds = Math.max(0, Math.floor(totalSeconds))
+  const minutes = String(Math.floor(seconds / 60)).padStart(2, '0')
+  return `${minutes}:${String(seconds % 60).padStart(2, '0')}`
 }
