@@ -5,6 +5,7 @@
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 const TOKEN_KEY = 'nassau.token'
+export const AUTH_EXPIRED_EVENT = 'nassau:auth-expired'
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY)
@@ -51,6 +52,11 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
   const data = await response.json().catch(() => null)
 
   if (!response.ok) {
+    // Token expirado/inválido: avisa a aplicação para encerrar a sessão
+    if (response.status === 401 && headers.Authorization) {
+      window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
+    }
+
     const message =
       data?.error ||
       (response.status >= 500

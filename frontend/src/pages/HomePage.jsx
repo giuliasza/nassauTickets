@@ -11,6 +11,11 @@ const MODULES = [
     title: 'Painel de chamadas',
     text: 'Exibe as 5 últimas senhas chamadas, com aviso sonoro.',
   },
+  {
+    to: '/atendimento',
+    title: 'Atendimento',
+    text: 'Área do atendente no guichê. Requer login.',
+  },
 ]
 
 function HomePage() {

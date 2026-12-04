@@ -384,6 +384,66 @@ a {
   color: #fff;
 }
 
+/* ===== Usuário logado no cabeçalho ===== */
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.topbar-user-info small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ===== Formulários ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field select {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--deep-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--error-red);
+}
+
+.field-error {
+  color: var(--error-red);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .content {
     padding: 1.25rem 1rem;
