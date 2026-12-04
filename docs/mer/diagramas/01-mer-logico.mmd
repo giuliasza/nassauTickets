@@ -1,0 +1,60 @@
+Código-Fonte
+
+erDiagram
+    USER o|--o{ TICKET : atende
+    COUNTER o|--o{ TICKET : recebe
+
+    USER {
+        string _id PK
+        string name
+        string email UK
+        string passwordHash
+        string role
+        boolean active
+        date createdAt
+        date updatedAt
+    }
+
+    COUNTER {
+        string _id PK
+        number number UK
+        boolean active
+        date createdAt
+        date updatedAt
+    }
+
+    DAILY_SEQUENCE {
+        string _id PK
+        string dateKey
+        string type
+        number seq
+    }
+
+    QUEUE_STATE {
+        string _id PK
+        string dateKey UK
+        string lastCalledGroup
+    }
+
+    TICKET {
+        string _id PK
+        string code UK
+        string dateKey
+        string type
+        number sequence
+        string status
+        array statusHistory
+        number callCount
+        boolean isLastCall
+        string attendantId FK
+        string counterId FK
+        date issuedAt
+        date firstCalledAt
+        date secondCalledAt
+        date lastCalledAt
+        date serviceStartedAt
+        date serviceFinishedAt
+        number serviceDurationSeconds
+        date createdAt
+        date updatedAt
+    }
