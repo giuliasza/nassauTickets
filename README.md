@@ -125,7 +125,7 @@ npm run dev
 | Nome | Matrícula | Papel |
 |---|---|---|
 | Maria Giulia Souza Martins | 01822824 | Scrum Master |
-| Pedro | 01830497 | Documentador |
+| Pedro Ferreira da Rocha Falcão | 01830497 | Documentador |
 | Caique Barbosa Pimentel de Andrade | 01799401 | Desenvolvedor Back |
 | Gabriel Morais Justino | 01806064 | Desenvolvedor Front |
 | Henrique Gomes Gonzaga Diniz | 01796760 | Testador |
@@ -133,10 +133,19 @@ npm run dev
 ## Branches
 
 | Branch | Uso |
-|---|---|
-| `main` | Versão integrada do projeto. Recebe o código da `dev` por merge. |
-| `dev` | Desenvolvimento. O código é enviado primeiro para ela. |
-| `docs/documentacao` | Registro de todos os arquivos voltados à documentação do projeto. |
+| :--- | :--- |
+| `main` | Versão estável e integrada do projeto. Recebe o código consolidado da `dev` via Pull Request / merge. |
+| `dev` | Branch principal de desenvolvimento e integração. Centraliza as entregas das frentes de código, documentação e testes antes de irem para a `main`. |
+| `backend` | Desenvolvimento da API REST, regras de negócio, controle de fila, concorrência e integração com o banco de dados (`backend/`). |
+| `frontend` | Desenvolvimento da interface web em React (`frontend/`), incluindo o Totem, Painel de Chamadas com áudio e Terminal do Atendente/Gestor. |
+| `docs/documentacao` | Registro e organização de todos os artefatos de documentação do projeto (`docs/`: requisitos, MER, diagramas UML e mockups). |
+| `test/qa` | Execução de validações, testes funcionais das regras de negócio e registro de relatórios de qualidade. |
+
+### Fluxo de Integração
+1. Cada frente é desenvolvida e versionada em sua respectiva branch de trabalho (`backend`, `frontend`, `docs/documentacao` e `test/qa`).
+2. As alterações validadas são integradas continuamente na branch `dev` por meio de Pull Requests.
+3. Após a revisão final e validação de todas as regras de negócio, a `dev` é integrada à `main` via merge commit para manter o histórico completo de contribuições da equipe.
+
 ## Licença
 
 Projeto licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
