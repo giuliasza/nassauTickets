@@ -40,6 +40,12 @@ export function statusLabel(status) {
   return TICKET_STATUS[status] ?? status
 }
 
+// 2 -> "02"
+export function formatCounter(number) {
+  if (number === null || number === undefined) return ''
+  return String(number).padStart(2, '0')
+}
+
 // "2026-12-02T10:15:00.000Z" -> "02/12/2026 07:15"
 export function formatDateTime(value) {
   if (!value) return ''
