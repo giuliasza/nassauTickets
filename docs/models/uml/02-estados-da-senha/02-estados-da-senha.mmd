@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> EMITIDA : cliente emite no Totem
+    EMITIDA --> AGUARDANDO : senha entra na fila
+    AGUARDANDO --> CHAMADA : atendente chama próxima senha
+    AGUARDANDO --> DESCARTADA : fim do expediente (17h)
+    CHAMADA --> CHAMADA_NOVAMENTE : cliente não compareceu, atendente chama novamente
+    CHAMADA --> EM_ATENDIMENTO : cliente compareceu, atendente inicia
+    CHAMADA_NOVAMENTE --> EM_ATENDIMENTO : cliente compareceu, atendente inicia
+    CHAMADA_NOVAMENTE --> NÃO_COMPARECEU : cliente não compareceu após 2ª chamada
+    EM_ATENDIMENTO --> ATENDIDA : atendente finaliza
+    ATENDIDA --> [*]
+    NÃO_COMPARECEU --> [*]
+    DESCARTADA --> [*]

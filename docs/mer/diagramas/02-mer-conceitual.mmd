@@ -1,0 +1,34 @@
+Código-Fonte
+
+
+erDiagram
+    USER o|--o{ TICKET : atende
+    COUNTER o|--o{ TICKET : recebe
+
+    USER {
+        string id PK
+        string name
+        string email
+        string role
+        boolean active
+    }
+
+    COUNTER {
+        string id PK
+        number number
+        boolean active
+    }
+
+    TICKET {
+        string id PK
+        string code
+        string type
+        number sequence
+        string status
+        string attendantId FK
+        string counterId FK
+        date issuedAt
+        date serviceStartedAt
+        date serviceFinishedAt
+    }
+

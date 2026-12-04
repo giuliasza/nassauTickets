@@ -1,5 +1,7 @@
 # nassauTickets
 
+Sistema de Controle de Atendimento para um Laboratório de Análises Clínicas.
+
 ## Descrição
 O **nassauTickets** é um Sistema de Controle de Atendimento desenvolvido para um Laboratório de Análises Clínicas.
 O sistema deve substituir uma fila de atendimento desorganizada por um sistema de senhas, permitindo que o cliente retire a senha, aguarde e seja chamado, seguindo o fluxo sem gerar conflito na gestão.
@@ -26,35 +28,92 @@ O **nassauTickets** busca solucionar esse problema por meio do gerenciamento de 
 * **Backend:** Node.js 22 com Express
 * **Base de Dados:** MySQL 8.0
 
-## Arquitetura e Visão Geral do Sistema
-O sistema baseia-se numa arquitetura cliente-servidor (Frontend e Backend separados) e é operado por três agentes principais:
-* **Agente Sistema (AS):** Executa as ações do sistema, comunica-se com a base de dados, atualiza o painel e emite senhas.
-* **Agente Atendente (AA):** Chama o próximo cliente e realiza o atendimento no guiché. Possui login próprio e acesso a relatórios e gestão.
-* **Agente Cliente (AC):** Interage anonimamente através de um totem para emitir a sua senha e acompanha o painel de chamadas.
+Tipos de senha: **SP** (Prioritária), **SG** (Geral) e **SE** (Retirada de Exames), com ciclo de atendimento `[SP] → [SE|SG] → [SP] → [SE|SG]`. As senhas seguem o formato `YYMMDD-PPSQ`. O expediente é das 7h às 17h.
 
-## Configuração Necessária
+### Documentação
+
+Os artefatos ficam em `docs/`:
+
+| Pasta | Conteúdo |
+|---|---|
+| [`docs/requirements/`](docs/requirements/) | Requisitos funcionais, não funcionais, regras de negócio e casos de uso. |
+| [`docs/mer/`](docs/mer/) | Modelo Entidade-Relacionamento. |
+| [`docs/models/uml/`](docs/models/uml/) | Diagramas UML. |
+| [`docs/mockups/`](docs/mockups/) | Mockups das telas. |
+| [`docs/branding/`](docs/branding/) | Identidade visual. |
+
+## Configuração necessária
+
 Antes de iniciar, certifique-se de que tem instalado na sua máquina:
-* Node.js
-* MySQL 8.0
+* Node.js (LTS 22+)
+* MongoDB (local ou MongoDB Atlas)
 
-## Instruções de Instalação
+Crie um arquivo backend/.env com as seguintes variáveis:
+env
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/nassau_tickets
+JWT_SECRET=sua_chave_secreta
+JWT_EXPIRES_IN=8h
+IGNORE_BUSINESS_HOURS=false
 
-1. Clone o repositório para a sua máquina:
-   ```bash
-   git clone [https://github.com/](https://github.com/)[seu-utilizador]/nassauTickets.git
+## Instruções de instalação
 
-2. Para executar o Frontend:
-    npm run dev
+```bash
+git clone https://github.com/<usuario>/nassauTickets.git
+cd nassauTickets
 
-3. Para executar o Backend:
-    npm start
+cd backend
+npm install
+
+cd ../frontend
+npm install
+```
+
+## Instruções de execução
+
+Em terminais separados:
+
+```bash
+# Backend
+cd backend
+npm start
+```
+
+```bash
+# Frontend
+cd frontend
+npm run dev
+```
+
+## Principais Rotas do Backend
+| Grupo | Rotas | Acesso |
+|---|---|---|
+| *Auth* | POST /auth/login, GET /auth/me | Público / JWT |
+| *Usuários* | GET /users, POST /users, PATCH /users/:id | Gestor |
+| *Guichês* | GET /counters, POST /counters, PATCH /counters/:id | JWT / Gestor |
+| *Totem (AC)* | POST /tickets | Público (anônimo) |
+| *Atendimento (AA)* | GET /tickets/active, POST /tickets/call-next, POST /tickets/:id/recall, POST /tickets/:id/start, POST /tickets/:id/finish, POST /tickets/:id/no-show | JWT |
+| *Painel* | GET /panel/latest | Público |
+| *Relatórios* | GET /reports/summary, GET /reports/detailed, GET /reports/audit | Gestor |
+
 
 ## Membros
 
-* | Nome | Matrícula | Papel |
-* | Maria Giulia Souza Martins | 01822824 | Scrum Master |
-* | Pedro Ferreira da Rocha Falcão | 01830497 | Documentador |
-* | Caique Barbosa Pimentel de Andrade | 01799401 | Desenvolvedor |
-* | Gabriel Morais Justino | 01806064 | Desenvolvedor |
-* | Henrique Gomes Gonzaga Diniz | 01796760 | Testador |
-* | José Edeilson da Silva Júnior | 01805046 | Testador |
+| Nome | Matrícula | Papel |
+|---|---|---|
+| Maria Giulia Souza Martins | 01822824 | Scrum Master |
+| Pedro | 01830497 | Documentador |
+| Caique Barbosa Pimentel de Andrade | 01799401 | Desenvolvedor Back |
+| Gabriel Morais Justino | 01806064 | Desenvolvedor Front |
+| Henrique Gomes Gonzaga Diniz | 01796760 | Testador |
+
+## Branches
+
+| Branch | Uso |
+|---|---|
+| `main` | Versão integrada do projeto. Recebe o código da `dev` por merge. |
+| `dev` | Desenvolvimento. O código é enviado primeiro para ela. |
+| `docs/documentacao` | Registro de todos os arquivos voltados à documentação do projeto. |
+## Licença
+
+Projeto licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).

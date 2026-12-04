@@ -1,0 +1,20 @@
+flowchart TD
+    INI([Atendente solicita a próxima senha]) --> G{Guichê com senha em chamada ou em atendimento?}
+    G -- Sim --> REC[Recusar a solicitação]
+    G -- Não --> E{Expediente aberto das 7h às 17h?}
+    E -- Não --> REC
+    E -- Sim --> U{Última senha chamada foi SP?}
+
+    U -- Sim: vez de SE ou SG --> O1[Ordem de verificação: SE, SG, SP]
+    U -- Não: vez de SP --> O2[Ordem de verificação: SP, SE, SG]
+
+    O1 --> F{Algum tipo da ordem tem senha aguardando?}
+    O2 --> F
+    F -- Sim --> S[Selecionar a senha mais antiga do primeiro tipo com senha]
+    F -- Não --> VAZ[Informar: sem senhas aguardando]
+
+    S --> CH[Atribuir ao guichê, estado CHAMADA, registrar 1ª chamada]
+    CH --> PAI[Atualizar o Painel e emitir áudio]
+    PAI --> FIM([Fim])
+    REC --> FIM
+    VAZ --> FIM

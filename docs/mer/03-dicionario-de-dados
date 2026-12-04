@@ -1,0 +1,114 @@
+# 03 — Dicionário de Dados
+
+## 1. Objetivo
+
+O dicionário de dados apresenta a descrição dos campos utilizados nas estruturas do sistema nassauTickets, explicando suas finalidades, tipos e regras de utilização.
+
+## 2. User — Usuários
+
+Representa os usuários responsáveis pela operação e administração do sistema.
+
+| Campo | Descrição |
+|---|---|
+| _id | Identificador único do usuário. |
+| name | Nome completo do usuário. |
+| email | Endereço de e-mail utilizado para identificação e acesso. |
+| passwordHash | Senha armazenada em formato hash, protegendo a credencial original. |
+| role | Define o perfil de acesso: ATENDENTE ou GESTOR. |
+| active | Indica se o usuário está ativo no sistema. |
+| createdAt | Data e horário de criação do registro. |
+| updatedAt | Data e horário da última atualização do registro. |
+
+## 3. Counter — Guichês
+
+Representa os guichês disponíveis para realização dos atendimentos.
+
+| Campo | Descrição |
+|---|---|
+| _id | Identificador único do guichê. |
+| number | Número utilizado para identificar o guichê. |
+| active | Indica se o guichê está disponível para utilização. |
+| createdAt | Data e horário de criação do registro. |
+| updatedAt | Data e horário da última atualização do registro. |
+
+## 4. DailySequence — Sequência diária
+
+Controla a numeração sequencial das senhas emitidas diariamente, separando a contagem por tipo.
+
+| Campo | Descrição |
+|---|---|
+| _id | Identificador único do registro. |
+| dateKey | Data de referência da sequência, representada no formato YYMMDD. |
+| type | Tipo de senha ao qual a sequência pertence: SP, SE ou SG. |
+| seq | Número sequencial atual para aquele tipo de senha e data. |
+
+## 5. QueueState — Estado da fila
+
+Armazena informações necessárias para controlar a alternância entre os grupos de prioridade durante as chamadas.
+
+| Campo | Descrição |
+|---|---|
+| _id | Identificador único do registro. |
+| dateKey | Data de referência do controle diário, no formato YYMMDD. |
+| lastCalledGroup | Identifica o último grupo chamado: NONE, SP ou NON_SP. |
+
+## 6. Ticket — Senhas
+
+Representa as senhas emitidas e armazena informações sobre sua identificação, classificação, chamadas e atendimento.
+
+| Campo | Descrição |
+|---|---|
+| _id | Identificador único da senha. |
+| code | Código de identificação apresentado ao cliente. |
+| dateKey | Data de emissão da senha, no formato YYMMDD. |
+| type | Classificação da senha: SP, SE ou SG. |
+| sequence | Número sequencial da senha dentro do tipo e da data. |
+| status | Estado atual da senha durante o processo de atendimento. |
+| statusHistory | Lista que registra as alterações de estado da senha e seus respectivos horários. |
+| callCount | Quantidade de vezes que a senha foi chamada. |
+| isLastCall | Indica se a chamada corresponde à última tentativa de convocação. |
+| attendantId | Referência ao usuário responsável pelo atendimento. |
+| counterId | Referência ao guichê associado à senha. |
+| issuedAt | Data e horário de emissão da senha. |
+| firstCalledAt | Data e horário da primeira chamada. |
+| secondCalledAt | Data e horário da segunda chamada. |
+| lastCalledAt | Data e horário da chamada mais recente. |
+| serviceStartedAt | Data e horário do início do atendimento. |
+| serviceFinishedAt | Data e horário da finalização do atendimento. |
+| serviceDurationSeconds | Duração total do atendimento, expressa em segundos. |
+| createdAt | Data e horário de criação do registro. |
+| updatedAt | Data e horário da última atualização do registro. |
+
+### 6.1 Valores possíveis para status
+
+O campo `status` representa a situação atual da senha.
+
+| Status | Significado |
+|---|---|
+| EMITIDA | Senha registrada no processo de emissão. |
+| AGUARDANDO | Senha aguardando chamada. |
+| CHAMADA | Senha chamada pela primeira vez. |
+| CHAMADA_NOVAMENTE | Senha submetida a uma nova chamada. |
+| EM_ATENDIMENTO | Atendimento iniciado. |
+| ATENDIDA | Atendimento finalizado. |
+| NAO_COMPARECEU | Cliente não compareceu após as chamadas. |
+| DESCARTADA | Senha descartada. |
+
+### 6.2 Histórico de status
+
+Cada item armazenado em `statusHistory` possui os seguintes campos:
+
+| Campo | Descrição |
+|---|---|
+| status | Estado assumido pela senha na alteração registrada. |
+| at | Data e horário em que ocorreu a alteração. |
+
+## 7. Considerações finais
+
+As estruturas de dados trabalham em conjunto para permitir a emissão e o gerenciamento das senhas, a organização da fila e o registro dos atendimentos.
+
+A estrutura User identifica os responsáveis pelas operações, enquanto Counter representa os guichês utilizados. Ticket concentra os dados das senhas e seus respectivos históricos.
+
+DailySequence e QueueState auxiliam no controle da numeração diária e na alternância dos grupos de prioridade.
+
+Esse dicionário serve como referência para compreender os dados armazenados e apoiar futuras manutenções e evoluções do sistema.
