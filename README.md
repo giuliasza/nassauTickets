@@ -3,53 +3,30 @@
 Sistema de Controle de Atendimento para um Laboratório de Análises Clínicas.
 
 ## Descrição
+O **nassauTickets** é um Sistema de Controle de Atendimento desenvolvido para um Laboratório de Análises Clínicas.
+O sistema deve substituir uma fila de atendimento desorganizada por um sistema de senhas, permitindo que o cliente retire a senha, aguarde e seja chamado, seguindo o fluxo sem gerar conflito na gestão.
 
-O **nassauTickets** controla a emissão, a fila, a chamada e o atendimento de senhas de um laboratório de análises clínicas. O cliente retira a senha anonimamente em um Totem e acompanha as chamadas em um Painel. O atendente chama as senhas e realiza o atendimento no guichê. O Gestor acessa cadastros e relatórios.
+## Problema
+Em um laboratório de análises clínicas, a ausência de um sistema de controle de atendimento pode dificultar a organização das filas e da ordem de chamada dos clientes. O controle manual também pode aumentar o tempo de espera, gerar confusão entre os diferentes tipos de atendimento e dificultar o acompanhamento dos atendimentos pelos funcionários e clientes.
 
 ## Objetivo
+O **nassauTickets** busca solucionar esse problema por meio do gerenciamento de senhas, filas e chamadas, tornando o processo de atendimento mais organizado e eficiente. Visando:
+-> Gerir a emissão, fila, chamada e atendimento de senhas;
+-> Organizar o fluxo de atendimento dos clientes;
+-> Facilitar o controle e acompanhamento das filas;
+-> Trabalhar com três tipos de senhas:
+- Prioritária;
+- Geral;
+- Retirada com exames;
+-> Seguir regras específicas de prioridade e fluxos de estado;
+-> Consolidar conhecimentos em desenvolvimento Web, integração de sistemas e banco de dados;
+-> Aplicar práticas de trabalho em equipe e versionamento utilizando Git/GitHub;
+-> Aprender a seguir regras e padrões para adptação ao mercado de trabalho;
 
-Controlar a emissão, a fila, a chamada e o atendimento de senhas do laboratório, respeitando as regras de prioridade e oferecendo relatórios e auditoria dos atendimentos.
-
-O projeto também consolida conhecimentos de desenvolvimento Web, organização de projetos, Git/GitHub, documentação, React e integração entre as partes de uma aplicação.
-
-## Tecnologias utilizadas
-
-* *Frontend:* React
-* *Backend:* Node.js 22 com Express
-* *Base de Dados:* MongoDB (com Mongoose)
-* *Autenticação e Validação:* JWT (jsonwebtoken), bcryptjs, validator e cors
-
-### Justificativa técnica da escolha do backend e banco de dados
-
-O backend usa **Node.js com Express** porque:
-
-- Utiliza JavaScript, a mesma linguagem do frontend em React;
-- O Express facilita a criação da API REST consumida pelo frontend;
-- O ecossistema npm oferece bibliotecas para MySQL, autenticação e testes;
-- Frontend e backend usam a mesma ferramenta (`npm`), o que simplifica instalação e execução.
-
-Embora a infraestrutura padrão sugerida contemple MySQL 8.0, optou-se pelo *MongoDB* com *Mongoose* pelas seguintes vantagens para este domínio:
-1. *Concorrência na fila de chamadas:* operações atômicas como findOneAndUpdate garantem que dois atendentes chamando a próxima senha simultaneamente não recebam o mesmo ticket.
-2. *Auditoria e máquina de estados:* cada senha armazena diretamente seu histórico de transições (statusHistory) e timestamps (firstCalledAt, secondCalledAt, serviceStartedAt, serviceFinishedAt) no próprio documento.
-3. *Agilidade com Node.js:* integração nativa com JSON entre backend e frontend React.
-
-## Arquitetura e visão geral do sistema
-
-O sistema tem frontend e backend separados, que se comunicam por API REST em formato JSON. O backend acessa o banco de dados MySQL.
-
-```
-Frontend (React) ──HTTP/JSON──► Backend (Node.js + Express) ──► MySQL 8.0
-```
-
-O sistema trabalha com três agentes:
-
-| Agente | Papel |
-|---|---|
-| **AS — Agente Sistema** | Executa as ações do sistema, comunica-se com o banco de dados, emite senhas, atualiza o Painel e responde aos comandos dos demais agentes. |
-| **AA — Agente Atendente** | Chama o próximo cliente e realiza o atendimento no guichê. |
-| **AC — Agente Cliente** | Emite a senha pelo Totem e aguarda a chamada no Painel. |
-
-Um único atendente possui o perfil adicional de **Gestor**, responsável pelos cadastros e relatórios.
+## Tecnologias Utilizadas
+* **Frontend:** React
+* **Backend:** Node.js 22 com Express
+* **Base de Dados:** MySQL 8.0
 
 Tipos de senha: **SP** (Prioritária), **SG** (Geral) e **SE** (Retirada de Exames), com ciclo de atendimento `[SP] → [SE|SG] → [SP] → [SE|SG]`. As senhas seguem o formato `YYMMDD-PPSQ`. O expediente é das 7h às 17h.
 
