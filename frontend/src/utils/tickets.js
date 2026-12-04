@@ -76,3 +76,21 @@ export function formatDuration(totalSeconds) {
   const minutes = String(Math.floor(seconds / 60)).padStart(2, '0')
   return `${minutes}:${String(seconds % 60).padStart(2, '0')}`
 }
+
+// Data local no formato aceito pelos relatórios: "2026-12-03" (diário) ou "2026-12" (mensal)
+export function todayISO(period = 'daily') {
+  const now = new Date()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return period === 'monthly' ? `${now.getFullYear()}-${month}` : `${now.getFullYear()}-${month}-${day}`
+}
+
+// Minutos decimais -> texto legível: 6.4 -> "6 min 24 s", 0.02 -> "1 s", 15 -> "15 min"
+export function formatMinutes(value) {
+  const totalSeconds = Math.round(Number(value ?? 0) * 60)
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  if (minutes === 0) return `${seconds} s`
+  if (seconds === 0) return `${minutes} min`
+  return `${minutes} min ${seconds} s`
+}

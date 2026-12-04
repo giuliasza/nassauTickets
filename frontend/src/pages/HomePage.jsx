@@ -19,7 +19,7 @@ const MODULES = [
   {
     to: '/gestor',
     title: 'Gestão',
-    text: 'Cadastro de usuários e guichês. Exclusivo do gestor.',
+    text: 'Cadastros, relatórios diário/mensal e auditoria. Exclusivo do gestor.',
   },
 ]
 

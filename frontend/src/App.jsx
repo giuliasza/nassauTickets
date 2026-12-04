@@ -10,6 +10,7 @@ import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PanelPage from './pages/PanelPage'
+import ReportsPage from './pages/ReportsPage'
 import TotemPage from './pages/TotemPage'
 import UsersPage from './pages/UsersPage'
 
@@ -45,6 +46,7 @@ function App() {
               <Route index element={<Navigate to="usuarios" replace />} />
               <Route path="usuarios" element={<UsersPage />} />
               <Route path="guiches" element={<CountersPage />} />
+              <Route path="relatorios" element={<ReportsPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
