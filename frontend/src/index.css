@@ -1,36 +1,50 @@
-/* ===== Tokens de design ===== */
+/* =========================================================
+   nassauTickets — Sistema de Design
+   "Clínico Moderno de Alto Contraste"
+   Ver docs/branding para a referência visual.
+   ========================================================= */
+
 :root {
-  --bg: #f3f6f8;
+  /* Paleta oficial */
+  --deep-teal: #0d9488; /* marca, botões primários, fila SE */
+  --deep-teal-dark: #0f766e; /* texto/links teal sobre fundo claro (contraste AA) */
+  --bright-teal: #14b8a6; /* guichê e destaques no modo escuro */
+  --warm-amber: #f59e0b; /* fila prioritária (SP) e alertas */
+  --dark-slate: #0f172a; /* cartões do painel, fila SG */
+  --deep-midnight: #020617; /* fundo do painel 16:9 */
+  --status-online: #16a34a; /* expediente aberto, servidor ativo, atendida */
+  --error-red: #991b1b; /* não compareceu, abandono, erros */
+
+  /* Superfícies (modo claro) */
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --border: #dbe3e8;
-  --text: #1c2b36;
-  --muted: #5d6f7c;
+  --surface-alt: #f8fafc;
+  --border: #dbe3ea;
+  --text: #0f172a;
+  --muted: #475569;
 
-  --primary: #0b6e74;
-  --primary-hover: #095a5f;
-  --primary-soft: #e2f1f1;
+  /* Tons suaves para fundos de alerta/etiqueta */
+  --teal-soft: #ccfbf1;
+  --amber-soft: #fef3c7;
+  --amber-text: #92400e;
+  --online-soft: #dcfce7;
+  --online-text: #166534;
+  --error-soft: #fee2e2;
 
-  --danger: #b4322c;
-  --danger-soft: #fbe9e8;
-  --warning: #9a5b00;
-  --warning-soft: #fff3dc;
-  --success: #23774a;
-  --success-soft: #e3f4ea;
-
-  /* Cores por tipo de senha */
-  --sp: #c2410c;
-  --sp-soft: #fdeee4;
-  --se: #6d3fb5;
-  --se-soft: #efe8fa;
-  --sg: #1d5fa8;
-  --sg-soft: #e5eef9;
-
+  /* Tokens de arredondamento */
+  --radius-sm: 6px;
   --radius: 12px;
-  --shadow: 0 1px 2px rgba(16, 38, 54, 0.06), 0 4px 14px rgba(16, 38, 54, 0.06);
-  --font: 'Segoe UI', system-ui, Roboto, Arial, sans-serif;
-  --mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
 
-  font-family: var(--font);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.06);
+
+  /* Tipografia */
+  --font-body: 'Radio Canada Big', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Red Hat Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Fira Code', Consolas, ui-monospace, monospace;
+
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   color: var(--text);
@@ -52,11 +66,13 @@ h1,
 h2,
 h3 {
   margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.2;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
 }
 
 h2 {
@@ -68,15 +84,59 @@ p {
 }
 
 a {
-  color: var(--primary);
+  color: var(--deep-teal-dark);
 }
 
 :focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--warm-amber);
   outline-offset: 2px;
 }
 
 .muted {
+  color: var(--muted);
+}
+
+/* Números de senha, guichês e horários: fonte monoespaçada tabular */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Marca ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--deep-teal);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -93,31 +153,9 @@ a {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 0.75rem 1.5rem;
+  padding: 0.85rem 1.5rem;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
 }
 
 .topnav {
@@ -128,21 +166,21 @@ a {
 }
 
 .topnav a {
-  padding: 0.4rem 0.8rem;
-  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .topnav a:hover {
-  background: var(--bg);
+  background: var(--surface-alt);
   color: var(--text);
 }
 
 .topnav a.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--teal-soft);
+  color: var(--deep-teal-dark);
 }
 
 .content {
@@ -158,7 +196,7 @@ a {
   padding: 3rem 0;
 }
 
-/* ===== Cards ===== */
+/* ===== Cartões ===== */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -181,12 +219,12 @@ a {
 }
 
 .card-link:hover {
-  border-color: var(--primary);
+  border-color: var(--deep-teal);
   transform: translateY(-2px);
 }
 
 .card-link h2 {
-  color: var(--primary);
+  color: var(--deep-teal-dark);
 }
 
 /* ===== Botões ===== */
@@ -195,28 +233,29 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--deep-teal-dark);
   color: #fff;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: #115e59;
 }
 
 .btn-secondary {
@@ -226,70 +265,123 @@ a {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--deep-teal);
+  color: var(--deep-teal-dark);
+}
+
+.btn-amber {
+  background: var(--warm-amber);
+  color: var(--dark-slate);
+}
+
+.btn-amber:hover:not(:disabled) {
+  background: #d97706;
 }
 
 .btn-danger {
-  background: var(--danger);
+  background: var(--error-red);
   color: #fff;
 }
 
-.btn-warning {
-  background: var(--warning);
+.btn-danger:hover:not(:disabled) {
+  background: #7f1d1d;
+}
+
+.btn-success {
+  background: var(--status-online);
   color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #15803d;
 }
 
 /* ===== Alertas ===== */
 .alert {
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   margin-bottom: 1rem;
+  font-weight: 500;
 }
 
 .alert-error {
-  background: var(--danger-soft);
-  border-color: #f1c2bf;
-  color: var(--danger);
+  background: var(--error-soft);
+  border-color: #fca5a5;
+  color: var(--error-red);
 }
 
 .alert-warning {
-  background: var(--warning-soft);
-  border-color: #f2d49b;
-  color: var(--warning);
+  background: var(--amber-soft);
+  border-color: #fcd34d;
+  color: var(--amber-text);
 }
 
 .alert-success {
-  background: var(--success-soft);
-  border-color: #b5dfc6;
-  color: var(--success);
+  background: var(--online-soft);
+  border-color: #86efac;
+  color: var(--online-text);
 }
 
-/* ===== Etiquetas de tipo de senha ===== */
+/* ===== Pílulas de status ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-online {
+  background: var(--online-soft);
+  color: var(--online-text);
+}
+
+.pill-offline {
+  background: var(--error-soft);
+  color: var(--error-red);
+}
+
+.pill-warning {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+/* ===== Etiquetas por tipo de senha ===== */
 .badge {
   display: inline-block;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
   font-size: 0.8rem;
-  font-weight: 600;
-  background: var(--bg);
+  font-weight: 700;
+  background: var(--surface-alt);
   color: var(--muted);
 }
 
 .badge-SP {
-  background: var(--sp-soft);
-  color: var(--sp);
+  background: var(--warm-amber);
+  color: var(--dark-slate);
 }
 
 .badge-SE {
-  background: var(--se-soft);
-  color: var(--se);
+  background: var(--deep-teal-dark);
+  color: #fff;
 }
 
 .badge-SG {
-  background: var(--sg-soft);
-  color: var(--sg);
+  background: var(--dark-slate);
+  color: #fff;
 }
 
 @media (max-width: 600px) {
@@ -298,6 +390,6 @@ a {
   }
 
   h1 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
 }

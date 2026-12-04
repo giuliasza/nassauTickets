@@ -1,9 +1,24 @@
 // Constantes e funções auxiliares relacionadas às senhas.
 
 export const TICKET_TYPES = {
-  SP: { code: 'SP', label: 'Prioritária', description: 'Idosos, gestantes, PcD e lactantes' },
-  SE: { code: 'SE', label: 'Retirada de Exames', description: 'Retirada de resultados de exames' },
-  SG: { code: 'SG', label: 'Geral', description: 'Atendimento geral' },
+  SP: {
+    code: 'SP',
+    label: 'Prioritária',
+    title: 'Senha Prioritária',
+    description: 'Idosos (60+), gestantes, lactantes, PCD ou crianças de colo',
+  },
+  SE: {
+    code: 'SE',
+    label: 'Retirada de Exames',
+    title: 'Retirada de Exames',
+    description: 'Atendimento rápido exclusivo para entrega de laudos e resultados',
+  },
+  SG: {
+    code: 'SG',
+    label: 'Geral',
+    title: 'Senha Geral',
+    description: 'Coleta de exames, orçamentos, agendamentos e atendimento convencional',
+  },
 }
 
 export const TICKET_STATUS = {
